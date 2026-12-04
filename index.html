@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyVault — VBSPU (UNSIET) PYQs, Notes &amp; Syllabus Hub</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f9fafc;
+      --text: #141824;
+      --muted: #5b6478;
+      --border: #e1e6f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 4px 16px rgba(20, 24, 36, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 1px 6px rgba(20, 24, 36, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      margin-right: 6px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .filter-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(20, 24, 36, 0.09);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-pyq {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-notes {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-syllabus {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .bookmark-btn.saved {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #854d0e;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--text);
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #374151;
+      margin-top: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .downloads-count {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #eef2f7;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .preview-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #1e293b;
+      margin: 14px 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div id="secretBrandTrigger" class="brand">
+        <div class="brand-logo">SV</div>
+        <div>
+          <h1>StudyVault</h1>
+          <span>VBSPU (UNSIET) B.Tech PYQs, Notes &amp; Syllabus</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="header-badge"><span class="live-dot"></span>VBSPU · UNSIET Live Portal</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STUDENT VIEW -->
+    <section id="studentView">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Resources</div>
+          <div id="statTotal" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">PYQ Papers</div>
+          <div id="statPyq" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Study Notes</div>
+          <div id="statNotes" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Syllabus</div>
+          <div id="statSyllabus" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Saved Bookmarks</div>
+          <div id="statBookmarks" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input id="searchInput" type="search" placeholder="Search by subject, course code, branch, topic, or tag..." />
+        <select id="typeFilter">
+          <option value="ALL">All Types (PYQs, Notes &amp; Syllabus)</option>
+          <option value="PYQ">PYQs Only</option>
+          <option value="NOTES">Study Notes Only</option>
+          <option value="SYLLABUS">Syllabus Only</option>
+          <option value="BOOKMARKED">Bookmarked Only</option>
+        </select>
+        <select id="branchFilter">
+          <option value="ALL">All Branches (VBSPU UNSIET)</option>
+          <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+          <option value="AI & ML">Artificial Intelligence &amp; Machine Learning (AI &amp; ML)</option>
+          <option value="Data Science">Data Science</option>
+          <option value="IT">Information Technology (IT)</option>
+          <option value="ECE">Electronics Engineering / ECE</option>
+          <option value="ECE (Hons - AI/ML, DS, IoT)">ECE (Hons) — AI/ML, Data Science, IoT</option>
+          <option value="EE">Electrical Engineering</option>
+          <option value="E&CE">Electrical &amp; Computer Engineering</option>
+          <option value="ME">Mechanical Engineering</option>
+          <option value="E&I">Electronics &amp; Instrumentation Engineering</option>
+        </select>
+        <select id="semFilter">
+          <option value="ALL">All Semesters</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+        <button id="clearFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>
+      </div>
+
+      <div id="loadingNotice" class="empty-state">
+        <h3>Loading VBSPU study materials...</h3>
+      </div>
+
+      <div id="cardsGrid" class="grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No matching PYQs, notes, or syllabus found</h3>
+        <p style="margin-top: 6px;">Try clearing your search or changing the branch/semester filter.</p>
+      </div>
+    </section>
+
+    <!-- ADMIN WORKSPACE -->
+    <section id="adminWorkspace" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="formHeading" style="font-size: 20px;">Admin Upload — PYQ, Notes &amp; Syllabus</h2>
+            <p style="color: var(--muted); font-size: 13px;">Published items sync live to all students immediately.</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="seedSampleBtn" class="btn btn-secondary" type="button">Load VBSPU Sample Pack</button>
+            <button id="exitAdminBtn" class="btn btn-primary" type="button">Logout &amp; Lock Admin</button>
+          </div>
+        </div>
+
+        <div id="adminNotice" class="alert alert-success hidden"></div>
+        <div id="adminErrorNotice" class="alert alert-danger hidden"></div>
+
+        <form id="resourceForm">
+          <input type="hidden" id="editId" />
+          <div class="form-grid">
+            <div>
+              <label for="resType">Resource Type *</label>
+              <select id="resType" required>
+                <option value="PYQ">Previous Year Question Paper (PYQ)</option>
+                <option value="NOTES">Lecture / Study Notes</option>
+                <option value="SYLLABUS">Course Syllabus</option>
+              </select>
+            </div>
+            <div>
+              <label for="resBranch">B.Tech Branch (VBSPU UNSIET) *</label>
+              <select id="resBranch" required>
+                <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                <option value="AI & ML">Artificial Intelligence &amp; Machine Learning (AI &amp; ML)</option>
+                <option value="Data Science">Data Science</option>
+                <option value="IT">Information Technology (IT)</option>
+                <option value="ECE">Electronics Engineering / ECE</option>
+                <option value="ECE (Hons - AI/ML, DS, IoT)">ECE (Hons) — AI/ML, Data Science, IoT</option>
+                <option value="EE">Electrical Engineering</option>
+                <option value="E&CE">Electrical &amp; Computer Engineering</option>
+                <option value="ME">Mechanical Engineering</option>
+                <option value="E&I">Electronics &amp; Instrumentation Engineering</option>
+              </select>
+            </div>
+            <div>
+              <label for="resSem">Semester *</label>
+              <select id="resSem" required>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+            <div>
+              <label for="resYear">Exam / Academic Year *</label>
+              <input id="resYear" type="text" placeholder="e.g. Dec 2025 or 2026-27" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="resCourseCode">Course / Subject Code *</label>
+              <input id="resCourseCode" type="text" placeholder="e.g. BCS402" required />
+            </div>
+            <div>
+              <label for="resTitle">Title / Subject Name *</label>
+              <input id="resTitle" type="text" placeholder="e.g. DBMS End-Sem PYQ" required />
+            </div>
+            <div>
+              <label for="resTags">Tags (comma separated)</label>
+              <input id="resTags" type="text" placeholder="e.g. vbspu, normalization, sql" />
+            </div>
+            <div>
+              <label for="resFile">Attach File (Optional: .txt, .md, etc.)</label>
+              <input id="resFile" type="file" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label for="resSummary">Short Description *</label>
+            <input id="resSummary" type="text" placeholder="Brief overview of syllabus coverage or exam pattern" required />
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label for="resContent">Preview Content / Questions / Notes / Syllabus Text *</label>
+            <textarea id="resContent" placeholder="Paste key questions, summary notes, syllabus units, or uploaded file text here..." required></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button id="submitResourceBtn" class="btn btn-primary" type="submit">Publish Live Resource</button>
+            <button id="cancelEditBtn" class="btn btn-secondary hidden" type="button">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 style="font-size: 18px;">Manage Live Materials (<span id="adminCount">0</span>)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Course &amp; Title</th>
+                <th>Branch / Sem</th>
+                <th>Year</th>
+                <th>Downloads</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size: 20px;">Owner Verification</h2>
+          <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Sign in with your Supabase Admin Email &amp; Password.</p>
+        </div>
+        <button id="closeAdminLoginBtn" class="btn btn-secondary" type="button">Close</button>
+      </div>
+      <div id="pinError" class="alert alert-danger hidden">Invalid admin email or password.</div>
+      <form id="adminLoginForm">
+        <div style="margin-bottom: 12px;">
+          <label for="adminEmailInput">Admin Email</label>
+          <input id="adminEmailInput" type="email" placeholder="himanshu2007maurya@gmail.com" required />
+        </div>
+        <div style="margin-bottom: 14px;">
+          <label for="adminPinInput">Admin Password</label>
+          <input id="adminPinInput" type="password" placeholder="Enter your admin password" required />
+        </div>
+        <button id="unlockSubmitBtn" class="btn btn-primary" style="width: 100%;" type="submit">Unlock Live Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PREVIEW MODAL -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span id="modalBadge" class="badge badge-pyq">PYQ</span>
+          <h2 id="modalTitle" style="font-size: 20px; margin-top: 8px;"></h2>
+          <p id="modalMeta" style="font-size: 13px; color: var(--muted); margin-top: 4px;"></p>
+        </div>
+        <button id="closeModalBtn" class="btn btn-secondary" type="button">Close</button>
+      </div>
+      <p id="modalSummary" style="font-size: 14px; color: #374151;"></p>
+      <div id="modalContent" class="preview-box"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="modalDownloadBtn" class="btn btn-primary" type="button">Download Study File</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://tgengaqjwdzvhdsocygb.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_srURE8UjKfo_165g-yGb7w_DplwprCj";
+    const TABLE_NAME = "studyvault_resources";
+    const BOOKMARKS_KEY = "studyvault_vbspu_bookmarks_v2";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const SAMPLE_RESOURCES = [
+      {
+        id: "vbspu-1",
+        type: "PYQ",
+        branch: "CSE",
+        sem: "4",
+        year: "2025",
+        course_code: "BCS402",
+        title: "VBSPU (UNSIET) — Database Management Systems End-Sem PYQ",
+        summary: "Covers ER modeling, relational algebra, normalization (1NF-BCNF), SQL queries, and transaction concurrency control.",
+        tags: ["vbspu", "unsiet", "dbms", "normalization", "sql"],
+        file_name: "VBSPU_CSE_BCS402_DBMS_PYQ.txt",
+        downloads: 0,
+        content: [
+          "UNIVERSITY: Veer Bahadur Singh Purvanchal University (VBSPU - UNSIET)",
+          "BRANCH: Computer Science & Engineering (CSE) | SEM: 4",
+          "SUBJECT: Database Management Systems",
+          "",
+          "Q1. Explain three-schema architecture and data independence with neat diagrams.",
+          "Q2. Given relation R(A,B,C,D,E) with functional dependencies, find candidate keys and normalize to 3NF/BCNF.",
+          "Q3. Write SQL queries using JOIN, GROUP BY, HAVING, and nested subqueries.",
+          "Q4. Explain conflict serializability, precedence graph, and Two-Phase Locking (2PL)."
+        ].join("\n")
+      },
+      {
+        id: "vbspu-2",
+        type: "NOTES",
+        branch: "AI & ML",
+        sem: "5",
+        year: "2026-27",
+        course_code: "BAI501",
+        title: "Artificial Intelligence & Machine Learning Revision Notes",
+        summary: "Summary notes on search algorithms (BFS, DFS, A*), supervised/unsupervised learning, regression, and decision trees.",
+        tags: ["ai-ml", "machine-learning", "search", "regression"],
+        file_name: "VBSPU_AIML_BAI501_Notes.txt",
+        downloads: 0,
+        content: [
+          "STUDY NOTES — VBSPU (UNSIET)",
+          "BRANCH: Artificial Intelligence & Machine Learning (AI & ML)",
+          "",
+          "1. SEARCH ALGORITHMS",
+          "   - Uninformed: BFS (FIFO, optimal for unit step cost), DFS (LIFO, low memory).",
+          "   - Informed: A* uses f(n) = g(n) + h(n); admissible if h(n) <= h*(n).",
+          "",
+          "2. MACHINE LEARNING BASICS",
+          "   - Bias-Variance Tradeoff: High bias -> underfitting; high variance -> overfitting.",
+          "   - Gradient Descent updates weights in opposite direction of cost function gradient."
+        ].join("\n")
+      },
+      {
+        id: "vbspu-3",
+        type: "SYLLABUS",
+        branch: "Data Science",
+        sem: "3",
+        year: "2026-27",
+        course_code: "BDS301",
+        title: "B.Tech Data Science — Core Syllabus & Lab Overview",
+        summary: "Unit-wise syllabus covering data preprocessing, probability & statistics, exploratory data analysis, and Python data tools.",
+        tags: ["data-science", "syllabus", "statistics", "python"],
+        file_name: "VBSPU_DataScience_BDS301_Syllabus.txt",
+        downloads: 0,
+        content: [
+          "SYLLABUS OVERVIEW — B.TECH DATA SCIENCE (VBSPU - UNSIET)",
+          "",
+          "Unit I: Data Science Fundamentals & Data Cleaning (missing values, outliers, normalization).",
+          "Unit II: Probability, Distributions, Hypothesis Testing & Correlation/Regression.",
+          "Unit III: Exploratory Data Analysis (EDA), Visualization & Feature Engineering.",
+          "Unit IV: Introduction to Statistical Modeling & Data Pipelines."
+        ].join("\n")
+      }
+    ];
+
+    let resources = [];
+    let bookmarks = loadBookmarks();
+    let activePreviewId = null;
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+
+    const studentView = document.getElementById("studentView");
+    const adminWorkspace = document.getElementById("adminWorkspace");
+    const secretBrandTrigger = document.getElementById("secretBrandTrigger");
+    const loadingNotice = document.getElementById("loadingNotice");
+
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const closeAdminLoginBtn = document.getElementById("closeAdminLoginBtn");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminEmailInput = document.getElementById("adminEmailInput");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const unlockSubmitBtn = document.getElementById("unlockSubmitBtn");
+    const pinError = document.getElementById("pinError");
+    const exitAdminBtn = document.getElementById("exitAdminBtn");
+
+    const searchInput = document.getElementById("searchInput");
+    const typeFilter = document.getElementById("typeFilter");
+    const branchFilter = document.getElementById("branchFilter");
+    const semFilter = document.getElementById("semFilter");
+    const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+
+    const cardsGrid = document.getElementById("cardsGrid");
+    const emptyState = document.getElementById("emptyState");
+
+    const resourceForm = document.getElementById("resourceForm");
+    const formHeading = document.getElementById("formHeading");
+    const submitResourceBtn = document.getElementById("submitResourceBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const seedSampleBtn = document.getElementById("seedSampleBtn");
+    const adminNotice = document.getElementById("adminNotice");
+    const adminErrorNotice = document.getElementById("adminErrorNotice");
+    const adminTableBody = document.getElementById("adminTableBody");
+    const adminCount = document.getElementById("adminCount");
+
+    const previewModal = document.getElementById("previewModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalBadge = document.getElementById("modalBadge");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalSummary = document.getElementById("modalSummary");
+    const modalContent = document.getElementById("modalContent");
+    const modalDownloadBtn = document.getElementById("modalDownloadBtn");
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(BOOKMARKS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
+    }
+
+    function getBadgeClass(type) {
+      if (type === "PYQ") return "badge-pyq";
+      if (type === "SYLLABUS") return "badge-syllabus";
+      return "badge-notes";
+    }
+
+    function getBadgeLabel(type) {
+      if (type === "PYQ") return "PYQ Paper";
+      if (type === "SYLLABUS") return "Syllabus";
+      return "Study Notes";
+    }
+
+    function updateStats() {
+      document.getElementById("statTotal").textContent = resources.length;
+      document.getElementById("statPyq").textContent = resources.filter(r => r.type === "PYQ").length;
+      document.getElementById("statNotes").textContent = resources.filter(r => r.type === "NOTES").length;
+      document.getElementById("statSyllabus").textContent = resources.filter(r => r.type === "SYLLABUS").length;
+      document.getElementById("statBookmarks").textContent = bookmarks.length;
+    }
+
+    function getFilteredResources() {
+      const q = searchInput.value.trim().toLowerCase();
+      const typeVal = typeFilter.value;
+      const branchVal = branchFilter.value;
+      const semVal = semFilter.value;
+
+      return resources.filter(item => {
+        if (typeVal === "PYQ" && item.type !== "PYQ") return false;
+        if (typeVal === "NOTES" && item.type !== "NOTES") return false;
+        if (typeVal === "SYLLABUS" && item.type !== "SYLLABUS") return false;
+        if (typeVal === "BOOKMARKED" && !bookmarks.includes(item.id)) return false;
+        if (branchVal !== "ALL" && item.branch !== branchVal) return false;
+        if (semVal !== "ALL" && String(item.sem) !== semVal) return false;
+
+        if (q) {
+          const haystack = [
+            item.title,
+            item.course_code,
+            item.summary,
+            item.year,
+            item.branch,
+            ...(item.tags || [])
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function fetchResourcesFromCloud() {
+      const { data, error } = await sb
+        .from(TABLE_NAME)
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      loadingNotice.classList.add("hidden");
+
+      if (error) {
+        console.error("Supabase fetch error:", error);
+        emptyState.classList.remove("hidden");
+        emptyState.innerHTML = `
+          <h3>Database table not set up yet</h3>
+          <p style="margin-top: 6px;">Run the SQL setup query in your Supabase SQL Editor, then refresh this page.</p>
+        `;
+        return;
+      }
+
+      resources = Array.isArray(data) ? data : [];
+      renderStudentPortal();
+      if (!adminWorkspace.classList.contains("hidden")) {
+        renderAdminTable();
+      }
+    }
+
+    function renderStudentPortal() {
+      updateStats();
+      const list = getFilteredResources();
+      cardsGrid.innerHTML = "";
+
+      if (list.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      list.forEach(item => {
+        const isSaved = bookmarks.includes(item.id);
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="badge ${getBadgeClass(item.type)}">
+                ${getBadgeLabel(item.type)}
+              </span>
+              <button class="bookmark-btn ${isSaved ? "saved" : ""}" data-bookmark="${escapeHtml(item.id)}" type="button">
+                ${isSaved ? "★ Saved" : "☆ Save"}
+              </button>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <div class="card-meta">
+              <strong>${escapeHtml(item.course_code)}</strong> · ${escapeHtml(item.branch)} · Sem ${escapeHtml(item.sem)} · ${escapeHtml(item.year)}
+            </div>
+            <p class="card-desc">${escapeHtml(item.summary)}</p>
+            <div class="tags">
+              ${(item.tags || []).map(tag => `<span class="tag">#${escapeHtml(tag)}</span>`).join("")}
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="downloads-count">⬇ ${Number(item.downloads || 0)} downloads</span>
+            <div class="btn-group">
+              <button class="btn btn-secondary" data-preview="${escapeHtml(item.id)}" type="button">Preview</button>
+              <button class="btn btn-primary" data-download="${escapeHtml(item.id)}" type="button">Download</button>
+            </div>
+          </div>
+        `;
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    function toggleBookmark(id) {
+      if (bookmarks.includes(id)) {
+        bookmarks = bookmarks.filter(b => b !== id);
+      } else {
+        bookmarks.push(id);
+      }
+      saveBookmarks();
+      renderStudentPortal();
+    }
+
+    function openPreview(id) {
+      const item = resources.find(r => r.id === id);
+      if (!item) return;
+      activePreviewId = item.id;
+      modalBadge.textContent = getBadgeLabel(item.type);
+      modalBadge.className = `badge ${getBadgeClass(item.type)}`;
+      modalTitle.textContent = item.title;
+      modalMeta.textContent = `${item.course_code} · ${item.branch} · Semester ${item.sem} · ${item.year}`;
+      modalSummary.textContent = item.summary;
+      modalContent.textContent = item.content || "No preview text available.";
+      previewModal.classList.add("open");
+    }
+
+    function closePreview() {
+      previewModal.classList.remove("open");
+      activePreviewId = null;
+    }
+
+    async function downloadResource(id) {
+      const item = resources.find(r => r.id === id);
+      if (!item) return;
+
+      const newCount = Number(item.downloads || 0) + 1;
+      item.downloads = newCount;
+
+      const headerBlock = [
+        `Title: ${item.title}`,
+        `Type: ${item.type}`,
+        `Course Code: ${item.course_code}`,
+        `Branch: ${item.branch} | Semester: ${item.sem} | Year: ${item.year}`,
+        `Summary: ${item.summary}`,
+        "============================================================",
+        ""
+      ].join("\n");
+
+      const blob = new Blob([headerBlock + (item.content || "")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeName = (item.file_name || `${item.course_code}_${item.title}`).replace(/[^a-zA-Z0-9._-]/g, "_");
+      link.href = url;
+      link.download = safeName.endsWith(".txt") || safeName.endsWith(".md") ? safeName : `${safeName}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      renderStudentPortal();
+      await sb.from(TABLE_NAME).update({ downloads: newCount }).eq("id", id);
+    }
+
+    async function openAdminLogin() {
+      if (!adminWorkspace.classList.contains("hidden")) return;
+      const { data } = await sb.auth.getSession();
+      if (data?.session) {
+        studentView.classList.add("hidden");
+        adminWorkspace.classList.remove("hidden");
+        renderAdminTable();
+        return;
+      }
+      pinError.classList.add("hidden");
+      adminPinInput.value = "";
+      adminLoginModal.classList.add("open");
+      setTimeout(() => adminEmailInput.focus(), 50);
+    }
+
+    function closeAdminLogin() {
+      adminLoginModal.classList.remove("open");
+      adminPinInput.value = "";
+      pinError.classList.add("hidden");
+    }
+
+    function showAdminNotice(msg) {
+      adminErrorNotice.classList.add("hidden");
+      adminNotice.textContent = msg;
+      adminNotice.classList.remove("hidden");
+      setTimeout(() => adminNotice.classList.add("hidden"), 4000);
+    }
+
+    function showAdminError(msg) {
+      adminNotice.classList.add("hidden");
+      adminErrorNotice.textContent = msg;
+      adminErrorNotice.classList.remove("hidden");
+    }
+
+    function renderAdminTable() {
+      adminCount.textContent = resources.length;
+      adminTableBody.innerHTML = "";
+      resources.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <span class="badge ${getBadgeClass(item.type)}">${item.type}</span>
+          </td>
+          <td>
+            <strong>${escapeHtml(item.course_code)}</strong> — ${escapeHtml(item.title)}
+          </td>
+          <td>${escapeHtml(item.branch)} / Sem ${escapeHtml(item.sem)}</td>
+          <td>${escapeHtml(item.year)}</td>
+          <td>${Number(item.downloads || 0)}</td>
+          <td>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-secondary" data-edit="${escapeHtml(item.id)}" type="button">Edit</button>
+              <button class="btn btn-danger" data-delete="${escapeHtml(item.id)}" type="button">Delete</button>
+            </div>
+          </td>
+        `;
+        adminTableBody.appendChild(tr);
+      });
+    }
+
+    function resetForm() {
+      resourceForm.reset();
+      document.getElementById("editId").value = "";
+      formHeading.textContent = "Admin Upload — PYQ, Notes & Syllabus";
+      submitResourceBtn.textContent = "Publish Live Resource";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+        e.preventDefault();
+        openAdminLogin();
+      }
+    });
+
+    secretBrandTrigger.addEventListener("click", () => {
+      logoClickCount += 1;
+      clearTimeout(logoClickTimer);
+      if (logoClickCount >= 5) {
+        logoClickCount = 0;
+        openAdminLogin();
+      } else {
+        logoClickTimer = setTimeout(() => {
+          logoClickCount = 0;
+        }, 2000);
+      }
+    });
+
+    closeAdminLoginBtn.addEventListener("click", closeAdminLogin);
+    adminLoginModal.addEventListener("click", e => {
+      if (e.target === adminLoginModal) closeAdminLogin();
+    });
+
+    adminLoginForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      pinError.classList.add("hidden");
+      unlockSubmitBtn.disabled = true;
+      unlockSubmitBtn.textContent = "Verifying...";
+
+      const { error } = await sb.auth.signInWithPassword({
+        email: adminEmailInput.value.trim(),
+        password: adminPinInput.value
+      });
+
+      unlockSubmitBtn.disabled = false;
+      unlockSubmitBtn.textContent = "Unlock Live Dashboard";
+
+      if (error) {
+        pinError.textContent = error.message || "Invalid admin email or password.";
+        pinError.classList.remove("hidden");
+        return;
+      }
+
+      closeAdminLogin();
+      studentView.classList.add("hidden");
+      adminWorkspace.classList.remove("hidden");
+      renderAdminTable();
+    });
+
+    exitAdminBtn.addEventListener("click", async () => {
+      await sb.auth.signOut();
+      adminWorkspace.classList.add("hidden");
+      studentView.classList.remove("hidden");
+      resetForm();
+      renderStudentPortal();
+    });
+
+    [searchInput, typeFilter, branchFilter, semFilter].forEach(el => {
+      el.addEventListener("input", renderStudentPortal);
+      el.addEventListener("change", renderStudentPortal);
+    });
+
+    clearFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      typeFilter.value = "ALL";
+      branchFilter.value = "ALL";
+      semFilter.value = "ALL";
+      renderStudentPortal();
+    });
+
+    cardsGrid.addEventListener("click", e => {
+      const bmId = e.target.closest("[data-bookmark]")?.dataset.bookmark;
+      if (bmId) return toggleBookmark(bmId);
+
+      const prevId = e.target.closest("[data-preview]")?.dataset.preview;
+      if (prevId) return openPreview(prevId);
+
+      const dlId = e.target.closest("[data-download]")?.dataset.download;
+      if (dlId) return downloadResource(dlId);
+    });
+
+    closeModalBtn.addEventListener("click", closePreview);
+    previewModal.addEventListener("click", e => {
+      if (e.target === previewModal) closePreview();
+    });
+    modalDownloadBtn.addEventListener("click", () => {
+      if (activePreviewId) downloadResource(activePreviewId);
+    });
+
+    document.getElementById("resFile").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const textArea = document.getElementById("resContent");
+        if (!textArea.value.trim() && typeof reader.result === "string") {
+          textArea.value = reader.result.slice(0, 15000);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    resourceForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      submitResourceBtn.disabled = true;
+      const editId = document.getElementById("editId").value;
+      const type = document.getElementById("resType").value;
+      const branch = document.getElementById("resBranch").value;
+      const sem = document.getElementById("resSem").value;
+      const year = document.getElementById("resYear").value.trim();
+      const course_code = document.getElementById("resCourseCode").value.trim().toUpperCase();
+      const title = document.getElementById("resTitle").value.trim();
+      const summary = document.getElementById("resSummary").value.trim();
+      const content = document.getElementById("resContent").value.trim();
+      const tags = document.getElementById("resTags").value
+        .split(",")
+        .map(t => t.trim().toLowerCase())
+        .filter(Boolean);
+      const fileInput = document.getElementById("resFile");
+      const attachedName = fileInput.files?.[0]?.name;
+
+      if (editId) {
+        const existing = resources.find(r => r.id === editId);
+        const { error } = await sb
+          .from(TABLE_NAME)
+          .update({
+            type,
+            branch,
+            sem,
+            year,
+            course_code,
+            title,
+            summary,
+            content,
+            tags,
+            file_name: attachedName || existing?.file_name || `${course_code}_${title}.txt`
+          })
+          .eq("id", editId);
+
+        submitResourceBtn.disabled = false;
+        if (error) {
+          showAdminError("Update failed: " + error.message);
+          return;
+        }
+        showAdminNotice(`Updated "${title}" live for all students.`);
+      } else {
+        const newItem = {
+          id: "res-" + Date.now(),
+          type,
+          branch,
+          sem,
+          year,
+          course_code,
+          title,
+          summary,
+          content,
+          tags,
+          file_name: attachedName || `${course_code}_${title}.txt`,
+          downloads: 0
+        };
+        const { error } = await sb.from(TABLE_NAME).insert(newItem);
+        submitResourceBtn.disabled = false;
+        if (error) {
+          showAdminError("Publish failed: " + error.message);
+          return;
+        }
+        showAdminNotice(`Published "${title}" live to all students!`);
+      }
+
+      resetForm();
+      await fetchResourcesFromCloud();
+    });
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    adminTableBody.addEventListener("click", async e => {
+      const editId = e.target.closest("[data-edit]")?.dataset.edit;
+      if (editId) {
+        const item = resources.find(r => r.id === editId);
+        if (!item) return;
+        document.getElementById("editId").value = item.id;
+        document.getElementById("resType").value = item.type;
+        document.getElementById("resBranch").value = item.branch;
+        document.getElementById("resSem").value = item.sem;
+        document.getElementById("resYear").value = item.year;
+        document.getElementById("resCourseCode").value = item.course_code;
+        document.getElementById("resTitle").value = item.title;
+        document.getElementById("resSummary").value = item.summary;
+        document.getElementById("resContent").value = item.content;
+        document.getElementById("resTags").value = (item.tags || []).join(", ");
+        formHeading.textContent = "Edit Live Resource";
+        submitResourceBtn.textContent = "Save Live Changes";
+        cancelEditBtn.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const delId = e.target.closest("[data-delete]")?.dataset.delete;
+      if (delId) {
+        const item = resources.find(r => r.id === delId);
+        if (!item) return;
+        if (confirm(`Delete "${item.title}" from the live site?`)) {
+          const { error } = await sb.from(TABLE_NAME).delete().eq("id", delId);
+          if (error) {
+            showAdminError("Delete failed: " + error.message);
+            return;
+          }
+          showAdminNotice(`Deleted "${item.title}" from live site.`);
+          await fetchResourcesFromCloud();
+        }
+      }
+    });
+
+    seedSampleBtn.addEventListener("click", async () => {
+      seedSampleBtn.disabled = true;
+      const { error } = await sb.from(TABLE_NAME).upsert(SAMPLE_RESOURCES);
+      seedSampleBtn.disabled = false;
+      if (error) {
+        showAdminError("Sample upload failed: " + error.message);
+        return;
+      }
+      showAdminNotice("VBSPU sample PYQs, notes & syllabus added live!");
+      await fetchResourcesFromCloud();
+    });
+
+    // Real-time live listener so students see new uploads immediately without refreshing
+    sb.channel("studyvault-live-changes")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: TABLE_NAME },
+        () => {
+          fetchResourcesFromCloud();
+        }
+      )
+      .subscribe();
+
+    // Initial load from cloud
+    fetchResourcesFromCloud();
+  </script>
+</body>
+</html>
