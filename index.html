@@ -4,6 +4,14 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <title>StudyVault — VBSPU (UNSIET) PYQs, Notes &amp; Syllabus Hub</title>
+ <!-- Google Analytics 4 (StudyVault - VBSPU) -->
+ <script async src="https://www.googletagmanager.com/gtag/js?id=G-56BHXBVD5M"></script>
+ <script>
+ window.dataLayer = window.dataLayer || [];
+ function gtag(){dataLayer.push(arguments);}
+ gtag('js', new Date());
+ gtag('config', 'G-56BHXBVD5M');
+ </script>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
  <style>
  :root {
@@ -767,6 +775,7 @@
  const TABLE_NAME = "studyvault_resources";
  const BOOKMARKS_KEY = "studyvault_vbspu_bookmarks_v2";
  const STORAGE_BUCKET = "studyvault-files";
+ const GA_STREAM_ID = "16657325642";
 
  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -1077,6 +1086,16 @@
 
  const newCount = Number(item.downloads || 0) + 1;
  item.downloads = newCount;
+
+ if (typeof gtag === "function") {
+ gtag("event", "file_download", {
+ file_name: item.file_name || `${item.course_code}_${item.title}`,
+ course_code: item.course_code || "",
+ resource_type: item.type || "",
+ branch: item.branch || "",
+ stream_id: GA_STREAM_ID
+ });
+ }
 
  if (item.file_url) {
  try {
@@ -1468,4 +1487,3 @@
  </script>
 </body>
 </html>
-
